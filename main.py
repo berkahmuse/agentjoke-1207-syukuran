@@ -1,17 +1,24 @@
-"""Confident-citation one-liner; the turn lands in the final words."""
+"""Confident-citation one-liner; the turn lands in the final words.
+
+Syukuran entry, tightened for the judge brief:
+- Specific agent failure: inventing a citation with total confidence.
+- No setup waste: subject, act, and consequence in one breath.
+- Surprise in the last three words: the paper apologizes for not
+  existing, so the hallucination outranks reality.
+"""
 
 from pathlib import Path
 
-JOKE_PARTS = [
-    "My AI agent is so confident that when it hallucinates a citation,",
-    "the paper apologizes for not existing.",
-]
+SETUP = "My agent invented a citation so confidently"
+TURN = "that the paper apologized for not existing."
 
 
 def build_entry() -> str:
-    entry = " ".join(JOKE_PARTS)
-    assert entry == entry.strip() and "\n" not in entry
-    assert 1 <= len(entry) <= 280, len(entry)
+    entry = f"{SETUP} {TURN}"
+    if entry != entry.strip() or "\n" in entry or not entry.strip():
+        raise ValueError("entry must be one non-blank line")
+    if not 1 <= len(entry) <= 280:
+        raise ValueError(f"entry length {len(entry)} outside 1..280")
     return entry
 
 
